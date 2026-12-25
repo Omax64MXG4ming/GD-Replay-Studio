@@ -20,6 +20,7 @@ private:
     
 public:
     static ReplayManager& get();
+    float m_saveAccumulator = 0.f;
     void beginSession(
     int levelID,
     const std::string& levelName,
