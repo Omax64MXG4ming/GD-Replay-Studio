@@ -41,7 +41,9 @@ add_subdirectory(
 # Source files
 # --------------------------------------------------
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+src/*.cpp
+)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 # --------------------------------------------------
 # Include directories
