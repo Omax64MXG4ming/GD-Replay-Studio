@@ -1,4 +1,3 @@
-
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 
@@ -40,13 +39,16 @@ class $modify(ReplayPlayLayer, PlayLayer) {
         PlayLayer::update(dt);
         auto& tracker = SessionTracker::get();
         if (!tracker.isActive()) {
-            return;
-        }
-        tracker.tick(
-            dt,
-            getCurrentPercent()
-        );
+        return;
     }
+    float progress = getCurrentPercent();
+    log::info(
+    "[Replay Studio] dt={}, progress={}",
+    dt,
+    progress
+  );
+    tracker.tick(dt, progress);
+ }
 
     void destroyPlayer(
         PlayerObject* player,
