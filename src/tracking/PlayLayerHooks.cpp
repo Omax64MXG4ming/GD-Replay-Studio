@@ -34,21 +34,21 @@ class $modify(ReplayPlayLayer, PlayLayer) {
             practiceMode ? "Practice" : "Normal"
         );
     }
-
+ // nah, is best remplace
     void update(float dt) {
-        PlayLayer::update(dt);
-        auto& tracker = SessionTracker::get();
-        if (!tracker.isActive()) {
+       PlayLayer::update(dt);
+    auto& tracker = SessionTracker::get();
+    if (!tracker.isActive()) {
         return;
     }
     float progress = getCurrentPercent();
     log::info(
-    "[Replay Studio] dt={}, progress={}",
-    dt,
-    progress
-  );
+        "[Replay Studio] UPDATE | dt={} | progress={}",
+        dt,
+        progress
+    );
     tracker.tick(dt, progress);
- }
+   }
 
     void destroyPlayer(
         PlayerObject* player,
