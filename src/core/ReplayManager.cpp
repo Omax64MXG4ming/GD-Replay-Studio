@@ -83,6 +83,7 @@ void ReplayManager::beginAttempt() {
     session.attempts.push_back(attempt);
     m_activeAttempt = session.attempts.size() - 1;
     save();
+    m_saveAccumulator = 0.f;
  }
 
 void ReplayManager::updateAttempt(
@@ -102,6 +103,12 @@ void ReplayManager::updateAttempt(
         attempt.progress,
         clampProgress(progress)
     );
+    
+    m_saveAccumulator += std::max(0.f, dt);
+    if (m_saveAccumulator >= SAVE_INTERVAL) {
+    m_saveAccumulator = 0.f;
+    save();
+  }
  }
 
 void ReplayManager::finishAttempt(
