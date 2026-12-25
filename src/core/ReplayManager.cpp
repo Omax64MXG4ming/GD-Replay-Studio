@@ -1,10 +1,12 @@
+#include <Geode/Geode.hpp>
 #include "ReplayManager.hpp"
-
+// welp , Now use geode Hook
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <utility>
 
+using namespace geode::prelude;
 namespace replay {
 // ññññññ , Ese, que Sera de esto / Ni idea 😶
 namespace {
@@ -107,6 +109,11 @@ void ReplayManager::updateAttempt(
     float dt,
     float progress
 ) {
+    log::info(
+    "[Replay Studio] TRACKER | dt={} | progress={}",
+    dt,
+    progress
+ );
     if (!m_activeSession || !m_activeAttempt) {
         return;
     }
