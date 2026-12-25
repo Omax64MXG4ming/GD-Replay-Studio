@@ -5,35 +5,36 @@
 
 #include <optional>
 #include <vector>
+#include <string>
 #include <cstdint>
-
 namespace replay {
-// enchanted my original workspace
 class ReplayManager {
 private:
     std::vector<Session> m_sessions;
     std::optional<size_t> m_activeSession;
     std::optional<size_t> m_activeAttempt;
     uint64_t m_nextID = 1;
-    ReplayManager();
-    void save();
-    
-public:
-    static ReplayManager& get();
+    // Auto-save yep
     float m_saveAccumulator = 0.f;
+    static constexpr float SAVE_INTERVAL = 5.f;
+    void save();
+public:
+// bro, i tired is 02:00 am
+    ReplayManager();
+    static ReplayManager& get();
     void beginSession(
-    int levelID,
-    const std::string& levelName,
-    bool practiceMode
+        int levelID,
+        const std::string& levelName,
+        bool practiceMode
     );
     void beginAttempt();
     void updateAttempt(
-    float dt,
-    float progress
+        float dt,
+        float progress
     );
     void finishAttempt(
-    AttemptEnd reason,
-    float progress
+        AttemptEnd reason,
+        float progress
     );
     void endSession();
     const std::vector<Session>& getSessions() const;
@@ -41,4 +42,4 @@ public:
     bool hasActiveAttempt() const;
  };
 }
-// why?
+// wsp
