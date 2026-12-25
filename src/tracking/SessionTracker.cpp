@@ -1,7 +1,6 @@
 #include "SessionTracker.hpp"
-
 namespace replay {
-
+// bro what
 SessionTracker& SessionTracker::get() {
     static SessionTracker instance;
     return instance;
@@ -12,8 +11,10 @@ void SessionTracker::start(
     const std::string& levelName,
     bool practiceMode
 ) {
-    if (m_active)
+    // Close a previous session if one is still active.
+    if (m_active) {
         stop(0.f);
+    }
     m_practiceMode = practiceMode;
     auto& manager = ReplayManager::get();
     manager.beginSession(
@@ -22,16 +23,17 @@ void SessionTracker::start(
         practiceMode
     );
     manager.beginAttempt();
-    m_active = true;
-    m_attemptActive = true;
+    m_active = manager.hasActiveSession();
+    m_attemptActive = manager.hasActiveAttempt();
 }
 
 void SessionTracker::tick(
     float dt,
     float progress
 ) {
-    if (!m_active || !m_attemptActive)
+    if (!m_active || !m_attemptActive) {
         return;
+    }
     ReplayManager::get().updateAttempt(
         dt,
         progress
@@ -39,9 +41,12 @@ void SessionTracker::tick(
 }
 
 void SessionTracker::onDeath(float progress) {
-    if (!m_active || !m_attemptActive)
+    if (!m_active || !m_attemptActive) {
         return;
-    ReplayManager::get().finishAttempt(
+    }
+
+    auto& manager = ReplayManager::get();
+    manager.finishAttempt(
         AttemptEnd::Death,
         progress
     );
@@ -49,9 +54,11 @@ void SessionTracker::onDeath(float progress) {
 }
 
 void SessionTracker::onReset(float progress) {
-    if (!m_active)
+    if (!m_active) {
         return;
+    }
     auto& manager = ReplayManager::get();
+    // i dontb sure about this
     if (m_attemptActive) {
         manager.finishAttempt(
             AttemptEnd::Restart,
@@ -59,12 +66,13 @@ void SessionTracker::onReset(float progress) {
         );
     }
     manager.beginAttempt();
-    m_attemptActive = true;
+    m_attemptActive = manager.hasActiveAttempt();
 }
 
 void SessionTracker::onComplete() {
-    if (!m_active)
+    if (!m_active) {
         return;
+    }
     auto& manager = ReplayManager::get();
     if (m_attemptActive) {
         manager.finishAttempt(
@@ -72,14 +80,15 @@ void SessionTracker::onComplete() {
             100.f
         );
     }
+
     manager.endSession();
     m_active = false;
     m_attemptActive = false;
 }
-
 void SessionTracker::stop(float progress) {
-    if (!m_active)
+    if (!m_active) {
         return;
+    }
     auto& manager = ReplayManager::get();
     if (m_attemptActive) {
         manager.finishAttempt(
@@ -90,13 +99,12 @@ void SessionTracker::stop(float progress) {
     manager.endSession();
     m_active = false;
     m_attemptActive = false;
- }
-
+   }
 bool SessionTracker::isActive() const {
     return m_active;
- }
-
+  }
 bool SessionTracker::isPracticeMode() const {
     return m_practiceMode;
  }
+// noup
 }
