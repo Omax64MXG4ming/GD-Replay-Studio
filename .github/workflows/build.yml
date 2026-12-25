@@ -11,6 +11,14 @@ permissions:
   contents: read
 
 jobs:
+
+  - name: Checkout repository
+  uses: actions/checkout@v4
+  with:
+    ref: main
+    fetch-depth: 0
+    submodules: recursive
+    
   build-windows:
     name: Build Windows
     runs-on: windows-latest
