@@ -9,22 +9,7 @@ find_package(Geode REQUIRED)
 
 # Proposed Structure :/
 add_library(${PROJECT_NAME} SHARED
-    src/main.cpp
-
-    src/core/Session.cpp
-    src/core/Attempt.cpp
-    src/core/ReplayManager.cpp
-
-    src/tracking/SessionTracker.cpp
-    src/tracking/ProgressTracker.cpp
-
-    src/analytics/StatisticsEngine.cpp
-
-    src/storage/DataManager.cpp
-
-    src/ui/DashboardLayer.cpp
-    src/ui/LevelDetailsLayer.cpp
-    src/ui/TimelineLayer.cpp
+    src/*.cpp
 )
 
 setup_geode_mod(${PROJECT_NAME})
