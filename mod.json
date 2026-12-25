@@ -1,0 +1,18 @@
+{
+    "geode": "v6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "omarstudios.replay-studio",
+    "name": "GD Replay Studio",
+    "version": "v1.0.0",
+    "developer": "Omar Studios",
+    "description": "Advanced gameplay session analytics and progress tracking.",
+    "tags": [
+        "offline",
+        "interface",
+        "utility",
+        "enhancement"
+    ]
+}
